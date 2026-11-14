@@ -1,13 +1,20 @@
-<div align="center">
-  <img src="assets/brand/cowmata-logo.svg" width="300" alt="COWMATA">
+<p align="center">
+  <img src="assets/brand/cowmata-logo.svg" width="280" alt="COWMATA">
+</p>
 
-# 牛尾环九轴标注台
+<h1 align="center">牛尾环九轴标注台</h1>
 
-**离线单页。双击打开，给牛尾传感环的九轴记录打行为标签。数据留在本机。**
+<p align="center"><b>离线单页。双击打开，给牛尾传感环的九轴记录打行为标签。数据留在本机。</b></p>
 
-Chrome 或 Edge · 不安装 · 不联网
+<p align="center">
+  <a href="https://github.com/zxq309/COWMATA-Pro"><b>COWMATA Pro</b></a>
+  &nbsp;·&nbsp;
+  <a href="https://github.com/jiaosir-cow/cowtail"><b>CowTail-4</b></a>
+  &nbsp;·&nbsp;
+  <a href="https://github.com/jiaosir-cow/cattle-tail-ring-annotator/issues"><b>问题</b></a>
+</p>
 
-</div>
+<p align="center">Chrome 或 Edge · 不安装 · 不联网</p>
 
 这是一份 HTML 标注页，不是 [COWMATA 桌面版](https://github.com/zxq309/COWMATA-Pro)。桌面版有安装包和模型辅助；这一页只做人工标注。
 
@@ -59,4 +66,10 @@ Chrome 或 Edge · 不安装 · 不联网
 
 ## 许可
 
-暂未指定许可证，保留所有权利；如需使用请联系仓库所有者。
+暂未指定许可证，保留所有权利；如需使用请联系仓库所有者。COWMATA 名称和 [`assets/brand/`](assets/brand/) 中的标志仍是公司品牌资产。
+
+## 联系
+
+张向前（通讯作者）— jiaosirty@stu.yau.edu.cn
+
+问题请提交 GitHub Issue.
