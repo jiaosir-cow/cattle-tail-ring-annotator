@@ -1,5 +1,7 @@
 <p align="center">
-  <img src="assets/brand/cowmata-logo.svg" width="280" alt="COWMATA">
+  <a href="https://www.cowmata.com/">
+    <img src="assets/brand/company-logo.svg" height="48" alt="YuanShangYuan"><img src="assets/brand/cowmata-pro.svg" height="48" alt="COWMATA Pro">
+  </a>
 </p>
 
 <h1 align="center">cattle-tail-ring-annotator</h1>
@@ -9,7 +11,7 @@
 <p align="center">
   <a href="README.md"><b>English</b></a>
   &nbsp;·&nbsp;
-  <a href="https://github.com/zxq309/COWMATA-Pro"><b>COWMATA Pro</b></a>
+  <a href="https://www.cowmata.com/"><b>COWMATA Pro</b></a>
   &nbsp;·&nbsp;
   <a href="https://github.com/jiaosir-cow/cowtail"><b>CowTail</b></a>
 </p>
@@ -21,7 +23,7 @@
   <img alt="sampling" src="https://img.shields.io/badge/sampling-50%20Hz-555555">
 </p>
 
-Standalone manual annotation page for tail-root sensor JSON and synchronised barn video. All files stay on the local machine. For the desktop suite with installer and model-assisted labelling, see [COWMATA Pro](https://github.com/zxq309/COWMATA-Pro).
+Standalone manual annotation page for tail-root sensor JSON and synchronised barn video. All files stay on the local machine. For the desktop suite with installer and model-assisted labelling, see [COWMATA Pro](https://www.cowmata.com/).
 
 ## Quick start
 
