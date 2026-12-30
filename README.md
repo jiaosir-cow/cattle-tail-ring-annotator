@@ -2,74 +2,77 @@
   <img src="assets/brand/cowmata-logo.svg" width="280" alt="COWMATA">
 </p>
 
-<h1 align="center">牛尾环九轴标注台</h1>
+<h1 align="center">cattle-tail-ring-annotator</h1>
 
-<p align="center"><b>离线单页。双击打开，给牛尾传感环的九轴记录打行为标签。数据留在本机。</b></p>
+<p align="center"><b>Offline single-page HTML annotator for tail-root nine-axis IMU recordings.</b></p>
 
 <p align="center">
+  <a href="README.md"><b>English</b></a>
+  &nbsp;·&nbsp;
   <a href="https://github.com/zxq309/COWMATA-Pro"><b>COWMATA Pro</b></a>
   &nbsp;·&nbsp;
-  <a href="https://github.com/jiaosir-cow/cowtail"><b>CowTail-4</b></a>
-  &nbsp;·&nbsp;
-  <a href="https://github.com/jiaosir-cow/cattle-tail-ring-annotator/issues"><b>问题</b></a>
+  <a href="https://github.com/jiaosir-cow/cowtail"><b>CowTail</b></a>
 </p>
 
-<p align="center">Chrome 或 Edge · 不安装 · 不联网</p>
+<p align="center">
+  <img alt="mode" src="https://img.shields.io/badge/mode-offline%20HTML-2ea44f">
+  <img alt="browser" src="https://img.shields.io/badge/browser-Chrome%20%7C%20Edge-1f6feb">
+  <img alt="channels" src="https://img.shields.io/badge/IMU-9--axis%20%2B%20temp-555555">
+  <img alt="sampling" src="https://img.shields.io/badge/sampling-50%20Hz-555555">
+</p>
 
-这是一份 HTML 标注页，不是 [COWMATA 桌面版](https://github.com/zxq309/COWMATA-Pro)。桌面版有安装包和模型辅助；这一页只做人工标注。
+Standalone manual annotation page for tail-root sensor JSON and synchronised barn video. All files stay on the local machine. For the desktop suite with installer and model-assisted labelling, see [COWMATA Pro](https://github.com/zxq309/COWMATA-Pro).
 
-## 开始
+## Quick start
 
-1. 双击 [`牛尾环_九轴标注台_截图式真实数据版.html`](牛尾环_九轴标注台_截图式真实数据版.html)。
-2. 顶栏填写标注者和协议版本。
-3. 打开九轴 JSON，再打开同一时段的视频。
-4. 对齐一次时间，然后标注。导出前先看自检。
+1. Open [`annotator.html`](annotator.html) in Chrome or Edge.
+2. Enter the annotator ID and protocol version in the top bar.
+3. Load the nine-axis JSON file and the matching MP4 video.
+4. Align the video clock once, annotate on the waveform timeline, and run the pre-export check before saving CSV.
 
-同一目录里还有较早的 [`牛尾环_九轴标注台.html`](牛尾环_九轴标注台.html)，也可以双击打开。操作顺序见 [使用指南](牛尾环标注使用指南.md)。每个标签怎么判，见 [行为定义](牛行为标注范围与操作性定义.md)。
+An earlier dark-theme build is preserved as [`annotator_legacy.html`](annotator_legacy.html). Full step-by-step instructions are in [`USER_GUIDE.md`](USER_GUIDE.md); operational state and event definitions are in [`ANNOTATION_PROTOCOL.md`](ANNOTATION_PROTOCOL.md).
 
-浏览器打不开的录像（常见是 H.265/HEVC，或监控用的 PS 封装）先在本机转成 H.264。这个页面不调用 FFmpeg。静止时加速度读数明显偏离 1 g，先按使用指南改加速度标度，再开始标注。
+Convert H.265/HEVC or surveillance PS recordings to H.264 MP4 locally if the browser cannot decode them directly. Check the resting resultant acceleration readout (`~1 g`) before starting and switch the raw accelerometer divisor (`4096` vs `8192`) if required.
 
-## 这一页做什么
+## Capabilities
 
-| | |
+| Feature | Behaviour |
 |---|---|
-| 播放 | 视频和九轴共用一个播放头，倍速 0.25×、0.5×、1×、2×、4× |
-| 对齐 | 按文件名时间、画面角上的时间，或手动钉住。偏移写进导出 |
-| 标签 | 状态区间和点事件分开。每条可选判据来源和置信度 |
-| 对照 | 两份工程按区间 IoU 和点事件容差算事件级 F1，并给逐帧 Cohen's κ。设备或 `create_time` 不一致时不计算 |
-| 导出 | 带表头的 CSV、工程文件，以及一份 BORIS 风格列的聚合 CSV。聚合表供下游读取，不能导回 BORIS |
+| Playback | Shared playhead across video and nine-axis waveforms (`0.25×`, `0.5×`, `1×`, `2×`, `4×`) |
+| Alignment | Sync by video filename timestamp, burned-in corner clock, or manual frame pin; offset is saved in metadata |
+| Labels | Mutually exclusive state intervals and overlapping point or interval events, each with evidence source and confidence |
+| Agreement (IRR) | Compares two blind-annotated project files by interval IoU and point tolerance, reporting event F1 and frame-level Cohen's $\kappa$ |
+| Export | Metadata-headed `events.csv`, `events_meta.json`, project JSON, and a BORIS-style `events_BORIS.csv` table |
 
-输入是设备导出的 JSON：`version`、`device`、`create_time`，以及 base64 的 `imu`。有 `temperature` 或 `motion` 时，页面会多画出对应面板。没有 JSON，就没有曲线。
+Input JSON fields: `version`, `device`, `create_time`, and base64 `imu` (`temperature` and `motion` buckets are plotted automatically when present).
 
-## 快捷键
+## Shortcuts
 
-焦点在输入框里时，这些按键不触发。
+Shortcuts are inactive while typing in an input field.
 
-| 键 | 作用 |
+| Key | Action |
 |---|---|
-| 空格 | 播放 / 暂停 |
-| `[` `]` | 逐帧 |
-| ← → | 移动播放头，100 ms；按住 Shift 为 1 s |
-| `+` `-` | 缩放 |
-| `f` | 看全程 |
-| `n` `p` | 跳到后一处 / 前一处更强的活动段 |
-| `Esc` | 取消尚未结束的区间 |
-| Delete、Backspace | 删除当前选中 |
-| Ctrl+Z、Ctrl+S | 撤销、保存工程 |
-| 标签上的单个按键 | 选中该标签 |
+| `Space` | Play / pause |
+| `[` `]` | Step one video frame backward / forward |
+| `←` `→` | Move playhead by `100 ms` (`1 s` with `Shift`) |
+| `+` `-` | Zoom timeline in / out |
+| `f` | Fit full recording |
+| `n` `p` | Jump to next / previous high-activity segment |
+| `Esc` | Cancel open interval |
+| `Delete` / `Backspace` | Delete selected annotation |
+| `Ctrl+Z` / `Ctrl+S` | Undo / save project JSON |
+| Single label key (`0`–`9`) | Start/end interval or drop point event |
 
-## 局限
+## Notes
 
-- 页面不上传数据，也没有账号。两人盲标各自保存工程，再在同一台浏览器里对比。
-- 打开同一份 JSON 时，未导出的标注会写进本机 localStorage，下次可选择恢复。这不是云端保存。
-- 导出前会提示：结束早于开始、超出数据范围、短于最短时长、互斥状态重叠、状态空隙，以及视频未对齐。
+- No data leave the browser and no account is used. For dual-annotator blind labelling, each annotator saves a separate project JSON and compares both files locally via **Compare (IRR)**.
+- Unexported work for the active `(device, create_time)` recording is cached in browser `localStorage` for crash recovery on the same machine.
+- Before CSV export, the page flags reversed bounds, out-of-range timestamps, intervals shorter than the class minimum duration, overlapping states, unlabelled state gaps (`> 2 s`), and unaligned video.
 
-## 许可
+## Licence
 
-暂未指定许可证，保留所有权利；如需使用请联系仓库所有者。COWMATA 名称和 [`assets/brand/`](assets/brand/) 中的标志仍是公司品牌资产。
+All rights reserved; contact the corresponding author for reuse permissions. The COWMATA name and the files in [`assets/brand/`](assets/brand/) remain company brand assets.
 
-## 联系
+## Contact
 
-张向前（通讯作者）— jiaosirty@stu.yau.edu.cn
-
-问题请提交 GitHub Issue.
+Xiangqing Zhang (corresponding author) — jiaosirty@stu.yau.edu.cn
